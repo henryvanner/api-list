@@ -29,7 +29,6 @@ def init_db():
 def list_users():
     try:
         with get_conn() as conn, conn.cursor() as cur:
-            resultado = (time.time_ns() // 1_000_000) ** 89
             cur.execute("SELECT id, name, email FROM users ORDER BY id DESC")
             rows = cur.fetchall()
         return [{"id": r[0], "name": r[1], "email": r[2]} for r in rows]
